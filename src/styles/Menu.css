@@ -1,0 +1,142 @@
+/* ── HEADER ── */
+.menu-header {
+  background: linear-gradient(165deg, #120700 0%, #3a1500 100%);
+  padding: 120px 0 70px;
+  text-align: center;
+}
+.menu-header h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900; color: #f5e6cc;
+  line-height: 1.12; letter-spacing: -1px;
+  margin: 0 0 16px;
+}
+.menu-header p { font-size: 17px; color: rgba(245,230,204,.55); }
+
+/* ── BODY ── */
+.menu-body { padding: 72px 0; background: #fdf8f2; }
+
+/* TABS */
+.menu-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 18px;
+  border: 1px solid #f0e0cc;
+  box-shadow: 0 2px 12px rgba(26,10,0,.06);
+}
+.menu-tab {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 20px;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7a5030;
+  cursor: pointer;
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  white-space: nowrap;
+  text-align: center;
+}
+.menu-tab:hover { background: #fdf8f2; color: #1a0a00; }
+.menu-tab.active {
+  background: linear-gradient(135deg, #1a0a00, #3a1500);
+  color: #f5e6cc;
+  border-color: transparent;
+  box-shadow: 0 4px 16px rgba(26,10,0,.25);
+}
+
+/* GRID */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.menu-card {
+  background: #fff;
+  border: 1px solid #f0e0cc;
+  border-radius: 18px;
+  padding: 26px 22px;
+  position: relative;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(26,10,0,.12);
+  border-color: #e8d0aa;
+}
+
+.menu-badge {
+  position: absolute;
+  top: 16px; right: 16px;
+  background: linear-gradient(135deg, #c8872a, #e09a35);
+  color: #1a0a00;
+  font-size: 11px; font-weight: 700;
+  padding: 3px 10px; border-radius: 50px;
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.menu-icon  { font-size: 40px; }
+.menu-price {
+  font-size: 13px; font-weight: 700; color: #c8872a;
+  background: rgba(200,135,42,.1);
+  padding: 4px 10px; border-radius: 50px;
+  border: 1px solid rgba(200,135,42,.22);
+  flex-shrink: 0;
+}
+
+.menu-card h4 { font-size: 16px; font-weight: 700; color: #1a0a00; margin-bottom: 6px; }
+.menu-card p  { font-size: 13px; color: #7a5030; line-height: 1.6; flex: 1; margin-bottom: 16px; }
+
+.menu-order {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 600; color: #c8872a;
+  transition: gap .25s;
+  margin-top: auto;
+}
+.menu-order svg { width: 14px; height: 14px; }
+.menu-card:hover .menu-order { gap: 10px; }
+
+/* ── CTA ── */
+.menu-cta { padding: 20px 0 80px; background: #fdf8f2; }
+.cta-box {
+  background: linear-gradient(135deg, #120700 0%, #3a1500 100%);
+  border-radius: 24px; padding: 60px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-box::before {
+  content: '';
+  position: absolute; width: 400px; height: 400px;
+  background: rgba(200,135,42,.08); border-radius: 50%;
+  top: -100px; right: -100px; filter: blur(60px);
+}
+.cta-emoji { font-size: 48px; display: block; margin-bottom: 14px; }
+.cta-box h3 { font-size: 26px; font-weight: 800; color: #f5e6cc; margin-bottom: 10px; }
+.cta-box p  { font-size: 15px; color: rgba(245,230,204,.55); margin-bottom: 26px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1100px) { .menu-grid { grid-template-columns: repeat(3,1fr); } }
+@media (max-width: 860px)  { .menu-grid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 600px) {
+  .menu-tabs { gap: 6px; padding: 6px; }
+  .menu-tab  { min-width: 100px; font-size: 13px; padding: 10px 14px; flex: 1 1 calc(50% - 6px); }
+  .menu-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cta-box   { padding: 36px 20px; }
+}
+@media (max-width: 420px) {
+  .menu-grid { grid-template-columns: 1fr; }
+  .menu-tab  { flex: 1 1 100%; }
+}

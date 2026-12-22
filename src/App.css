@@ -1,0 +1,144 @@
+/* =============================================
+   GLOBAL RESET & TOKENS
+============================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  background: #fdf8f2;
+  color: #1a0a00;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+button { cursor: pointer; font-family: inherit; }
+a      { text-decoration: none; }
+p      { line-height: 1.7; }
+img    { max-width: 100%; display: block; }
+
+/* ── CONTAINER ── */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── TYPOGRAPHY TOKENS ── */
+.gold-text {
+  background: linear-gradient(135deg, #c8872a 0%, #e8b86d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #c8872a;
+  background: rgba(200,135,42,.1);
+  padding: 6px 16px;
+  border-radius: 50px;
+  border: 1px solid rgba(200,135,42,.25);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 800;
+  color: #1a0a00;
+  line-height: 1.15;
+  margin-bottom: 48px;
+}
+
+/* ── BUTTONS ── */
+.btn-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 30px;
+  background: linear-gradient(135deg, #c8872a, #e09a35);
+  color: #1a0a00;
+  border: none;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 4px 18px rgba(200,135,42,.35);
+  cursor: pointer;
+}
+.btn-gold svg { width: 17px; height: 17px; transition: transform .3s; flex-shrink: 0; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 7px 26px rgba(200,135,42,.5); }
+.btn-gold:hover svg { transform: translateX(4px); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  background: transparent;
+  color: #f5e6cc;
+  border: 2px solid rgba(245,230,204,.35);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .25s, border-color .25s;
+  cursor: pointer;
+}
+.btn-outline:hover { background: rgba(245,230,204,.1); border-color: rgba(245,230,204,.6); }
+
+.btn-outline-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 30px;
+  background: transparent;
+  color: #f5e6cc;
+  border: 2px solid rgba(245,230,204,.3);
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: background .25s, border-color .25s;
+  cursor: pointer;
+}
+.btn-outline-dark:hover { background: rgba(245,230,204,.1); border-color: rgba(245,230,204,.6); }
+
+/* ── MAIN WRAP ── */
+/* La Home a son propre padding dans le hero (100px top).
+   Les autres pages ont un page-header avec padding-top: 120px.
+   Pas besoin de padding global ici. */
+.main-wrap { min-height: 100vh; }
+
+/* ── 404 ── */
+.not-found {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 16px;
+  min-height: 60vh;
+  text-align: center;
+  padding: 40px 20px;
+}
+.not-found span { font-size: 72px; }
+.not-found h2   { font-size: 32px; font-weight: 800; color: #1a0a00; }
+.not-found p    { font-size: 16px; color: #7a5030; }
+.not-found a {
+  margin-top: 8px; padding: 12px 28px;
+  background: linear-gradient(135deg, #c8872a, #e09a35);
+  color: #1a0a00; border-radius: 50px;
+  font-size: 15px; font-weight: 700;
+}
+
+/* ── RESPONSIVE GLOBALS ── */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .section-title { margin-bottom: 32px; }
+}
+@media (max-width: 400px) {
+  .btn-gold, .btn-outline, .btn-outline-dark { width: 100%; justify-content: center; }
+}
